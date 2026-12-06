@@ -36,3 +36,15 @@ Jeśli stary monitor zajmuje port 3050, nie zatrzymuj go. Do pierwszego testu us
 - Nie wykonuje migracji ani masowego usuwania dokumentów.
 - Deduplikacja jest wyłącznie po stronie API.
 - Usuwanie wymaga dokładnego tagu własnego wpisu monitora.
+
+## Oracle Cloud — istniejący Nightscout w Dockerze
+
+Dla Oracle z Nightscout uruchomionym z `install_nightscout_oracle.sh` użyj pliku `compose.oracle.yaml`:
+
+- Monitor dołącza do tej samej, istniejącej sieci Docker co kontener MongoDB Nightscout.
+- Używa wartości `MONGO_CONNECTION` z `/etc/nightscout.env` i bazy `nightscout`.
+- Nie tworzy drugiej bazy, nie publikuje portu MongoDB i nie zmienia kontenera Nightscout.
+- Panel jest publikowany wyłącznie lokalnie pod `http://127.0.0.1:3057/dane`.
+- Do wystawienia przez Cloudflare Tunnel wymagaj Cloudflare Access; API zawiera zapis terapii.
+
+Plik `Dockerfile` buduje aplikację w kontenerze Node.js 22 (ARM64 i amd64).
