@@ -9,7 +9,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3050"
-      MONGODB_URI: mongodb://nightscout-mongo:27017/nightscout
+      MONGODB_URI: "${NS_MONGO_URI:?NS_MONGO_URI must match Nightscout MONGO_CONNECTION}"
       MONGODB_DB: nightscout
     ports:
       - "127.0.0.1:3057:3050"
